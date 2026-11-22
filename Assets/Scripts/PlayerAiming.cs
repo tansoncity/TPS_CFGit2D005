@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerAiming : MonoBehaviour
 {
     [SerializeField] private Transform _cameraTarget;
+    [SerializeField] private Transform _weaponHolder;
     [SerializeField] private float _lookSpeed = 60f;
     [SerializeField] private float _minPitch = -90f;
     [SerializeField] private float _maxPitch = 90f;
@@ -43,6 +44,7 @@ public class PlayerAiming : MonoBehaviour
         UpdatePitch(lookInput.y);
 
         _targetMarker.position = _tpsAim.AimTarget;
+        _weaponHolder.LookAt(_targetMarker, Vector3.up);
     }
 
     private void UpdateYaw(float horizontalInput)
@@ -67,10 +69,13 @@ public class PlayerAiming : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        Gizmos.color = Color.red;
         if (_targetMarker != null)
         {
-            Gizmos.color = Color.red;
             Gizmos.DrawSphere(_targetMarker.position, 0.1f);
+        }
+        if (_cameraTarget != null && _tpsAim != null)
+        {
             Gizmos.DrawLine(_cameraTarget.position, _tpsAim.AimTarget);
         }
     }
