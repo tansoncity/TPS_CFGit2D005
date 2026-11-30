@@ -4,7 +4,9 @@ public class Shooting : MonoBehaviour
 {
     [SerializeField] private GameObject _canvas;
 
-    public void Lock()
+    protected bool _isLocked;
+
+    public void Hide()
     {
         enabled = false;
         if (_canvas != null)
@@ -13,7 +15,7 @@ public class Shooting : MonoBehaviour
         }
     } 
 
-    public void Unlock()
+    public void Show()
     {
         enabled = true;
         if (_canvas != null)
@@ -21,4 +23,8 @@ public class Shooting : MonoBehaviour
             _canvas.SetActive(true);
         }
     }
+
+    public void Lock() => _isLocked = true;
+
+    public void Unlock() => _isLocked = false;
 }

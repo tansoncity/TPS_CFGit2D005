@@ -20,7 +20,9 @@ public class AutomaticShooting : Shooting
 
     private void Update()
     {
-        if (_attackAction.IsPressed() && _lastShotTime + _coolDown <= Time.time)
+        if (_attackAction.IsPressed() 
+            && _lastShotTime + _coolDown <= Time.time
+            && !_isLocked)
         {
             BulletShot.Invoke();
             _lastShotTime = Time.time;

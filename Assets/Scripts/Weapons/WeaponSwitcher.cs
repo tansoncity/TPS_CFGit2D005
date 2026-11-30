@@ -50,7 +50,7 @@ public class WeaponSwitcher : MonoBehaviour
     {
         for (int i = 0; i < _weapons.Length; i++)
         {
-            _weapons[i].weapon.GetComponent<Shooting>().Lock();
+            _weapons[i].weapon.GetComponent<Shooting>().Hide();
         }
     }
 
