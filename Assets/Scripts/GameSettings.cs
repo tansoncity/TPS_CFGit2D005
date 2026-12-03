@@ -3,32 +3,60 @@ using UnityEngine.Events;
 
 public class GameSettings : MonoBehaviour
 {
-    private const string LookSpeedKey = "LookSpeed";
-    public UnityEvent OnLoad;
+    private const string GameSettingsKey = "GameSettings";
 
-    [SerializeField] private int _lookSpeed = 60;
+    public UnityEvent<GameSettingsData> OnLoad;
+
+    [SerializeField] private GameSettingsData _gameSettingsData;
+
+    public GameSettingsData GameSettingsData => _gameSettingsData;
+
     public int LookSpeed {
-        get => _lookSpeed;
+        get => _gameSettingsData.LookSpeed;
         set {
-            _lookSpeed = value;
+            _gameSettingsData.LookSpeed = value;
             Save();
         }
     }
 
     private void Start() => Load();
 
+    [ContextMenu("Save")]
     private void Save()
     {
-        PlayerPrefs.SetInt(LookSpeedKey, _lookSpeed);
+        var json = JsonUtility.ToJson(_gameSettingsData);
+        PlayerPrefs.SetString(GameSettingsKey, json);
         PlayerPrefs.Save();
     }
 
+    [ContextMenu("Load")]
     private void Load()
     {
-        if (PlayerPrefs.HasKey(LookSpeedKey))
+        if (PlayerPrefs.HasKey(GameSettingsKey))
         {
-            _lookSpeed = PlayerPrefs.GetInt(LookSpeedKey, 60);
+            var json = PlayerPrefs.GetString(GameSettingsKey);
+            try
+            {
+                var tempData = JsonUtility.FromJson<GameSettingsData>(json);
+                if (tempData != null)
+                {
+                    _gameSettingsData = tempData;
+                 }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"Failed to load game settings: {e.Message}");
+            }
+            print(json);
         }
-        OnLoad?.Invoke();
+        OnLoad?.Invoke(_gameSettingsData);
+    }
+
+    [ContextMenu("Clear")]
+    private void Clear()
+    {
+        PlayerPrefs.DeleteKey(GameSettingsKey);
+        _gameSettingsData = new GameSettingsData();
+        OnLoad?.Invoke(_gameSettingsData);
     }
 }
