@@ -438,11 +438,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _cameraTarget: {fileID: 4841509301035235400}
   _weaponHolder: {fileID: 8143688077586848217}
-  _lookSpeed: 10
   _minPitch: -80
   _maxPitch: 80
   _tpsAim: {fileID: 0}
   _targetMarker: {fileID: 7852482606106228922}
+  _gameSettings: {fileID: 11400000, guid: 2d4be7bbe707544588445fceb43aafe8, type: 2}
 --- !u!114 &7110743497815315981
 MonoBehaviour:
   m_ObjectHideFlags: 0

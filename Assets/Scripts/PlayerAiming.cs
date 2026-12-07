@@ -6,11 +6,13 @@ public class PlayerAiming : MonoBehaviour
 {
     [SerializeField] private Transform _cameraTarget;
     [SerializeField] private Transform _weaponHolder;
-    [SerializeField] private float _lookSpeed = 60f;
     [SerializeField] private float _minPitch = -90f;
     [SerializeField] private float _maxPitch = 90f;
     [SerializeField] private CinemachineThirdPersonAim _tpsAim;
     [SerializeField] private Transform _targetMarker;
+    [SerializeField] private GameSettings _gameSettings;
+
+    private float LookSpeed => _gameSettings.LookSpeed;
 
     private InputAction _lookAction;
     private float _pitch;
@@ -25,12 +27,14 @@ public class PlayerAiming : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        EventBus.Subscribe<VictoryMessage>(OnVictory);
     }
 
     private void OnDisable()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        EventBus.Unsubscribe<VictoryMessage>(OnVictory);
     }
 
     private void Update()
@@ -49,13 +53,13 @@ public class PlayerAiming : MonoBehaviour
 
     private void UpdateYaw(float horizontalInput)
     {
-        var deltaAngle = horizontalInput * _lookSpeed * Time.deltaTime;
+        var deltaAngle = horizontalInput * LookSpeed * Time.deltaTime;
         transform.Rotate(0, deltaAngle, 0);
     }
 
     private void UpdatePitch(float verticalInput)
     {
-        var deltaAngle = -verticalInput * _lookSpeed * Time.deltaTime;
+        var deltaAngle = -verticalInput * LookSpeed * Time.deltaTime;
 
         _pitch = Mathf.Clamp(_pitch + deltaAngle, _minPitch, _maxPitch);
         _cameraTarget.localEulerAngles = new Vector3(_pitch, 0, 0);
@@ -63,7 +67,7 @@ public class PlayerAiming : MonoBehaviour
 
     private void OnDead() => StopAll();
 
-    private void OnVictory() => StopAll();
+    private void OnVictory(VictoryMessage message) => StopAll();
     
     private void StopAll() => enabled = false;
 

@@ -2226,6 +2226,10 @@ PrefabInstance:
       propertyPath: '_enemies.Array.data[0]'
       value: 
       objectReference: {fileID: 1629998100}
+    - target: {fileID: 3692137726863177789, guid: 4eb6bf977bd694f458dcda45e4b2a808, type: 3}
+      propertyPath: _gameSettings
+      value: 
+      objectReference: {fileID: 11400000, guid: 2d4be7bbe707544588445fceb43aafe8, type: 2}
     - target: {fileID: 4234870089813994494, guid: 4eb6bf977bd694f458dcda45e4b2a808, type: 3}
       propertyPath: m_Name
       value: Level

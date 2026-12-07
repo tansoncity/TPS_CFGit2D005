@@ -25,6 +25,16 @@ public class PlayerMovement : MonoBehaviour
         _jumpAction.Enable();
     }
 
+    private void OnEnable()
+    {
+        EventBus.Subscribe<VictoryMessage>(OnVictory);
+    }
+
+    private void OnDisable()
+    {
+        EventBus.Unsubscribe<VictoryMessage>(OnVictory);
+    }
+
     private void Update()
     {
         UpdateNavigating();
@@ -77,7 +87,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDead() => StopAll();
 
-    private void OnVictory() => StopAll();
+    private void OnVictory(VictoryMessage message) => StopAll();
 
     private void StopAll()
     {

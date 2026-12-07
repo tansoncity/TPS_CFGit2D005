@@ -3,6 +3,10 @@ using UnityEngine.Events;
 using Unity.VisualScripting;
 using System.Collections.Generic;
 
+public class VictoryMessage: IEventMessage
+{
+}
+
 public class GameFlow : MonoBehaviour
 {
     public List<GameObject> _eventListeners;
@@ -42,10 +46,7 @@ public class GameFlow : MonoBehaviour
     }
 
     public void OnVictory() {
-         _victoryPanel.SetActive(true);
-         foreach (var listener in _eventListeners)
-         {
-             listener.BroadcastMessage("OnVictory", SendMessageOptions.DontRequireReceiver);
-         }
+        _victoryPanel.SetActive(true);
+        EventBus.Publish(new VictoryMessage());
     }
 }

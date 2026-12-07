@@ -26,6 +26,16 @@ public class WeaponSwitcher : MonoBehaviour
 
     private void Start() => SelectedIndex = _defaultIndex;
 
+    private void OnEnable()
+    {
+        EventBus.Subscribe<VictoryMessage>(OnVictory);
+    }
+
+    private void OnDisable()
+    {
+        EventBus.Unsubscribe<VictoryMessage>(OnVictory);
+    }
+
     private void Update()
     {
         for (int i = 0; i < _weapons.Length; i++)
@@ -56,7 +66,7 @@ public class WeaponSwitcher : MonoBehaviour
 
     private void OnDead() => StopAll();
 
-    private void OnVictory() => StopAll();
+    private void OnVictory(VictoryMessage message) => StopAll();
 
     private void StopAll()
     {

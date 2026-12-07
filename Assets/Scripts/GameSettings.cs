@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class GameSettings : MonoBehaviour
+[CreateAssetMenu(fileName = "GameSettings", menuName = "ScriptableObjects/GameSettings", order = 1)]
+public class GameSettings : ScriptableObject
 {
     private const string GameSettingsKey = "GameSettings";
 
@@ -19,10 +20,10 @@ public class GameSettings : MonoBehaviour
         }
     }
 
-    private void Start() => Load();
+    private void OnEnable() => Load();
 
     [ContextMenu("Save")]
-    private void Save()
+    public void Save()
     {
         var json = JsonUtility.ToJson(_gameSettingsData);
         PlayerPrefs.SetString(GameSettingsKey, json);
@@ -30,7 +31,7 @@ public class GameSettings : MonoBehaviour
     }
 
     [ContextMenu("Load")]
-    private void Load()
+    public void Load()
     {
         if (PlayerPrefs.HasKey(GameSettingsKey))
         {
@@ -47,7 +48,6 @@ public class GameSettings : MonoBehaviour
             {
                 Debug.LogError($"Failed to load game settings: {e.Message}");
             }
-            print(json);
         }
         OnLoad?.Invoke(_gameSettingsData);
     }

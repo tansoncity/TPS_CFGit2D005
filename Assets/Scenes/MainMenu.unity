@@ -119,6 +119,56 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &29224225
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 29224227}
+  - component: {fileID: 29224226}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &29224226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29224225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3501923625d4640ca88a3fa004ea4584, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  _audioData:
+    BgmMute: 0
+    BgmVolume: 0
+    SfxMute: 0
+    SfxVolume: 0
+  _audioMixer: {fileID: 24100000, guid: e5a8bb62e02894eaaa7d3dee0f229668, type: 2}
+--- !u!4 &29224227
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29224225}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &120281140
 GameObject:
   m_ObjectHideFlags: 0
@@ -865,7 +915,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44096417e1a2f4a84b47da853f1d8bfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _gameSettings: {fileID: 1608648515}
+  _gameSettings: {fileID: 11400000, guid: 2d4be7bbe707544588445fceb43aafe8, type: 2}
   _lookSpeedSlider: {fileID: 599067284}
   _lookSpeedText: {fileID: 1917691683}
 --- !u!1 &599067282
@@ -1908,91 +1958,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1581695417}
   m_CullTransparentMesh: 1
---- !u!1 &1608648514
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1608648516}
-  - component: {fileID: 1608648515}
-  - component: {fileID: 1608648517}
-  m_Layer: 0
-  m_Name: GameSettings
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1608648515
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1608648514}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30a4e6f99ff28469a9048cb6af98c7db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  OnLoad:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1608648517}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: ApplyData
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  _gameSettingsData:
-    LookSpeed: 0
-    AudioData:
-      BgmMute: 0
-      BgmVolume: 0
-      SfxMute: 0
-      SfxVolume: 0
---- !u!4 &1608648516
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1608648514}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1608648517
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1608648514}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3501923625d4640ca88a3fa004ea4584, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  _audioData:
-    BgmMute: 0
-    BgmVolume: 0
-    SfxMute: 0
-    SfxVolume: 0
-  _audioMixer: {fileID: 24100000, guid: e5a8bb62e02894eaaa7d3dee0f229668, type: 2}
 --- !u!1 &1819543347
 GameObject:
   m_ObjectHideFlags: 0
@@ -2412,5 +2377,5 @@ SceneRoots:
   - {fileID: 921094021}
   - {fileID: 309012209}
   - {fileID: 138336714}
-  - {fileID: 1608648516}
   - {fileID: 1247367849}
+  - {fileID: 29224227}
