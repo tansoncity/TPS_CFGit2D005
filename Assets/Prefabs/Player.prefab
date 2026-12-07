@@ -2011,6 +2011,10 @@ PrefabInstance:
       value: AssaultRifle
       objectReference: {fileID: 0}
     - target: {fileID: 4871051095970904774, guid: 94acbd812fe92465bae17ea1acc7d9e8, type: 3}
+      propertyPath: _animator
+      value: 
+      objectReference: {fileID: 8741162762278298326}
+    - target: {fileID: 4871051095970904774, guid: 94acbd812fe92465bae17ea1acc7d9e8, type: 3}
       propertyPath: _leftHandRig
       value: 
       objectReference: {fileID: 3109789016831693388}

@@ -1,7 +1,7 @@
 [System.Serializable]
 public class GameSettingsData
 {
-    public int LookSpeed;
+    public int LookSpeed = 20;
     public AudioData AudioData;
 }
 
